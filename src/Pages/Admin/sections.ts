@@ -41,7 +41,7 @@ const services = (part: string) => at(`Development › Services › ${part}`, "/
 const places: Record<string, Place[]> = {
   "academy-inbox": [],
   "academy-numbers": [academyHome("top card and Why Choose Our Academy?"), at("Academy › About Us › top picture and Our Academy in Numbers", "/academy/about"), courses("top picture and Featured Workshops")],
-  workshops: [at("Academy › Workshops › top and workshop list", "/workshops"), courses("Featured Workshops"), at("Welcome page › “Next workshop” note", "/gateway")],
+  workshops: [at("Academy › Workshops › top and workshop list", "/workshops"), courses("Featured Workshops"), at("Welcome page › “Next workshop” note", "/")],
   "academy-hero": [academyHome("top headline, intro and main button"), at("Academy › About Us › top intro paragraph", "/academy/about")],
   "academy-pillars": [academyHome("Why Choose Our Academy?")],
   "workshop-gallery": [at("Academy › Class Gallery › photos and sessions", "/builds")],
@@ -59,7 +59,7 @@ const places: Record<string, Place[]> = {
     at("Development › Case Studies › project cards", "/portfolio"),
     studioHome("Companies We Have Built Websites For"),
     studioHome("What Our Partners Say"),
-    at("Welcome page › project count", "/gateway"),
+    at("Welcome page › project count", "/"),
   ],
   "studio-invoices": [],
   "studio-hero": [studioHome("top headline, intro and buttons")],

@@ -62,7 +62,7 @@ export const courseTracks = [
   },
 ];
 
-// Opening experience (/gateway): welcome screen and the two choices.
+// Opening experience (/): welcome screen and the two choices.
 export const gatewayContent = {
   welcome: "Welcome to",
   brand: "TechTitude Labs",

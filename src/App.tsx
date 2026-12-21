@@ -48,7 +48,7 @@ function ScrollManager() {
 
 function AppContent() {
   const { pathname } = useLocation();
-  const bare = pathname.startsWith("/admin") || pathname === "/" || pathname === "/gateway";
+  const bare = pathname.startsWith("/admin") || pathname === "/";
   const side = sideOf(pathname);
   const studio = side === "studio";
 
@@ -71,8 +71,8 @@ function AppContent() {
       <main id="main" className="flex-1">
         <Suspense fallback={<div className="min-h-screen" />}>
           <Routes>
-            <Route path="/" element={<Navigate to="/gateway" replace />} />
-            <Route path="/gateway" element={<Gateway />} />
+            <Route path="/" element={<Gateway />} />
+            <Route path="/gateway" element={<Navigate to="/" replace />} />
 
             {/* Global Shared Pages */}
             <Route path="/contact" element={<Contact />} />
