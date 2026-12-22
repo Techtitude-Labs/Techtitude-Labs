@@ -407,7 +407,7 @@ export const blockSpecs: Record<string, BlockSpec> = {
       { key: "companyName", label: "Company name (for invoices)", type: "text", placeholder: "Techtitude Labs", group: "Company & invoice details" },
       { key: "companyTagline", label: "Company tagline", type: "text", placeholder: "Software Development & Digital Solutions", group: "Company & invoice details" },
       { key: "address", label: "Company address", type: "text", placeholder: "Thihariya, Sri Lanka", group: "Company & invoice details" },
-      { key: "website", label: "Company website", type: "text", placeholder: "https://techtitude-labs.vercel.app", group: "Company & invoice details" },
+      { key: "website", label: "Company website", type: "text", placeholder: "https://techtitudelabs.com", group: "Company & invoice details" },
       { key: "bankDetails", label: "Default bank / payment details", type: "textarea", placeholder: "Bank name, Account name, Account number, Branch…", help: "Automatically pre-filled on every new invoice.", group: "Company & invoice details" },
     ],
     defaults: siteSettingsDefaults,

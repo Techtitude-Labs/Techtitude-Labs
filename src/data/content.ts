@@ -1188,7 +1188,7 @@ export const siteSettingsDefaults = {
   phone: siteConfig.phone,
   whatsapp: siteConfig.whatsapp.number,
   address: "Thihariya, Sri Lanka",
-  website: "https://techtitude-labs.vercel.app",
+  website: "https://techtitudelabs.com",
   bankDetails: "",
   instagram: siteConfig.socials.instagram,
   facebook: siteConfig.socials.facebook,
