@@ -96,7 +96,7 @@ function Card({ project, onOpen }: { project: Project; onOpen: () => void }) {
   const [shot] = shotsOf(project);
   return (
     <article id={project.id} className="card relative flex h-full scroll-mt-28 flex-col gap-4 p-4 sm:flex-row">
-      {shot && <img src={shot} alt="" loading="lazy" className="aspect-[16/10] w-full shrink-0 rounded-xl object-cover object-top sm:aspect-auto sm:h-auto sm:w-40" />}
+      {shot && <img src={shot} alt={`${project.title} project preview`} loading="lazy" className="aspect-[16/10] w-full shrink-0 rounded-xl object-cover object-top sm:aspect-auto sm:h-auto sm:w-40" />}
       <div className="flex min-w-0 flex-1 flex-col items-start gap-2.5">
         <div className="flex flex-wrap items-center gap-2">
           {project.category && <p className={badge}>{project.category}</p>}

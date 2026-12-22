@@ -1,0 +1,27 @@
+{
+  "name": "TechTitude Labs — Academy & Software Development Studio",
+  "short_name": "TechTitude Labs",
+  "description": "ICT education, coding workshops, and custom software, web, AI, and automation engineering in Sri Lanka.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000614",
+  "theme_color": "#0f59d2",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

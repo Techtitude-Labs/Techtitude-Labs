@@ -1,6 +1,6 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import GatewayEntry from "./GatewayEntry";
 import Logo from "./Logo";
@@ -190,6 +190,18 @@ export default function Gateway() {
 
       {/* SELECTION: welcome to the chosen side, then its homepage fades in */}
       {opening && <GatewayEntry zone={opening.zone} origin={opening.origin} copy={gatewayContent[opening.zone]} onDone={() => arrive(opening.zone)} />}
+
+      <nav aria-label="Explore TechTitude Labs" className="sr-only">
+        <Link to="/academy">TechTitude Labs Academy</Link>
+        <Link to="/courses">ICT &amp; Programming Courses</Link>
+        <Link to="/workshops">Tech &amp; Robotics Workshops</Link>
+        <Link to="/studio">Software Development Studio</Link>
+        <Link to="/services">Software Engineering Services</Link>
+        <Link to="/portfolio">Case Studies &amp; Portfolio</Link>
+        <Link to="/stack">Technology Stack</Link>
+        <Link to="/process">Development Process</Link>
+        <Link to="/contact">Contact TechTitude Labs</Link>
+      </nav>
     </div>
   );
 }

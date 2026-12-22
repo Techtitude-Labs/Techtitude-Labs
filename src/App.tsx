@@ -5,6 +5,7 @@ import { MotionConfig } from "framer-motion";
 // Components
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import SeoManager from "./components/SeoManager";
 import { sideOf } from "./lib/side";
 
 // Pages
@@ -112,6 +113,7 @@ export default function App() {
     <BrowserRouter>
       <MotionConfig reducedMotion="user">
         <ScrollManager />
+        <SeoManager />
         <AppContent />
       </MotionConfig>
     </BrowserRouter>

@@ -1,16 +1,86 @@
 {
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "techtitude-labs.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "techtitude-labs.vercel.app"
+        }
+      ],
       "destination": "https://techtitudelabs.com/$1",
       "permanent": true
     },
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "www.techtitudelabs.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.techtitudelabs.com"
+        }
+      ],
       "destination": "https://techtitudelabs.com/$1",
       "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=86400"
+        }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -23,7 +93,79 @@
       "destination": "/api/server"
     },
     {
-      "source": "/((?!api/.*).*)",
+      "source": "/gateway",
+      "destination": "/__seo/gateway.html"
+    },
+    {
+      "source": "/academy",
+      "destination": "/__seo/academy.html"
+    },
+    {
+      "source": "/academy/about",
+      "destination": "/__seo/academy-about.html"
+    },
+    {
+      "source": "/academy/contact",
+      "destination": "/__seo/academy-contact.html"
+    },
+    {
+      "source": "/courses",
+      "destination": "/__seo/courses.html"
+    },
+    {
+      "source": "/workshops",
+      "destination": "/__seo/workshops.html"
+    },
+    {
+      "source": "/builds",
+      "destination": "/__seo/builds.html"
+    },
+    {
+      "source": "/student-showcase",
+      "destination": "/__seo/student-showcase.html"
+    },
+    {
+      "source": "/studio",
+      "destination": "/__seo/studio.html"
+    },
+    {
+      "source": "/studio/about",
+      "destination": "/__seo/studio-about.html"
+    },
+    {
+      "source": "/studio/contact",
+      "destination": "/__seo/studio-contact.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/__seo/services.html"
+    },
+    {
+      "source": "/stack",
+      "destination": "/__seo/stack.html"
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/__seo/portfolio.html"
+    },
+    {
+      "source": "/process",
+      "destination": "/__seo/process.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/__seo/contact.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/__seo/admin.html"
+    },
+    {
+      "source": "/admin/(.*)",
+      "destination": "/__seo/admin.html"
+    },
+    {
+      "source": "/((?!api/|uploads/|__seo/|assets/|work/|posters/|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|google[a-z0-9]+\\.html|og-[a-z]+\\.(?:png|jpg)|favicon\\.png|apple-touch-icon\\.png|icon-512\\.png|logo\\.png).*)",
       "destination": "/index.html"
     }
   ]

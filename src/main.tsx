@@ -11,11 +11,12 @@ createRoot(document.getElementById("root")!).render(
 
 // Fade out the loading screen (see index.html) once the page has loaded, keeping it up long enough to watch the animation, also on slow phones.
 const splash = document.getElementById("splash");
+const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 const hideSplash = () =>
   setTimeout(() => {
     splash?.classList.add("done");
     window.dispatchEvent(new Event("splash:done"));
-    setTimeout(() => splash?.remove(), 800);
-  }, Math.max(2500, 4500 - performance.now()));
+    setTimeout(() => splash?.remove(), reducedMotion ? 0 : 800);
+  }, reducedMotion ? 0 : Math.max(2500, 4500 - performance.now()));
 if (document.readyState === "complete") hideSplash();
 else window.addEventListener("load", hideSplash, { once: true });

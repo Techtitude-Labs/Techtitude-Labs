@@ -151,7 +151,7 @@ function ClientCard({ client: c, repeat }: { client: StudioClient; repeat?: bool
     <>
       <div className="flex h-24 items-center justify-center rounded-2xl bg-paper p-3 sm:h-36 sm:p-6">
         {c.logo ? (
-          <img src={c.logo} alt="" loading="lazy" className="max-h-full max-w-full object-contain transition duration-300 group-hover:scale-105" />
+          <img src={c.logo} alt={c.name ? `${c.name} logo` : "Client company logo"} loading="lazy" className="max-h-full max-w-full object-contain transition duration-300 group-hover:scale-105" />
         ) : (
           <span aria-hidden="true" className="font-display text-5xl font-bold text-brand">{c.name?.charAt(0)}</span>
         )}
@@ -263,7 +263,7 @@ function Insights() {
         {studioMockup.posts.map((title, i) => (
           <Reveal key={title} delay={i * 0.07} className="h-full">
             <article className="card relative h-full p-3 pb-5">
-              <img src={postImages[i]} alt="" loading="lazy" className="aspect-[16/10] w-full rounded-2xl object-cover" />
+              <img src={postImages[i]} alt={title} loading="lazy" className="aspect-[16/10] w-full rounded-2xl object-cover" />
               <h3 className="mt-4 min-h-12 pl-2 pr-16 font-semibold leading-snug">{title}</h3>
               <ArrowNotch small to="/portfolio" label={title} icon={<ArrowUpRight size={22} />} />
             </article>
