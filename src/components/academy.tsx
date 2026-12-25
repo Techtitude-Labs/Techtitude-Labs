@@ -75,13 +75,13 @@ export function SectionHead({ title, lead, doodle, className }: { title: ReactNo
 function ReviewCard({ review }: { review: Review }) {
   return (
     <div className="grid h-full grid-cols-[7rem_1fr] grid-rows-[auto_1fr] gap-x-3 lg:grid-cols-[7.5rem_1fr]">
-      <div className="mb-3 aspect-[11/10] overflow-hidden rounded-2xl bg-tile">
+      <div className="mb-3 aspect-square w-28 overflow-hidden rounded-full border-4 border-white bg-tile shadow-sm">
         {review.photo ? (
           <img
             src={review.photo}
             alt=""
             className={cn(
-              "h-full w-full object-cover object-top",
+              "h-full w-full object-cover object-[center_18%]",
               !(review.photo.startsWith("/uploads/") || review.photo.startsWith("http")) && "pt-2",
             )}
           />

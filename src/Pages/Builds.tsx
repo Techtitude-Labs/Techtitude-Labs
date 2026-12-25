@@ -143,7 +143,9 @@ function Hero() {
           <p className="mt-6 max-w-md leading-relaxed text-soft">Real moments from every session — students learning, building, and growing together.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button to="/academy/contact" arrow className="px-7">Join a Class</Button>
-            <Button to="/builds#moments" variant="outline" className="px-7">View the Gallery</Button>
+            <Button to="/builds#moments" variant="white" className="gap-2 border border-brand/20 px-5 text-brand transition-colors hover:border-brand hover:bg-white" arrow>
+              View the Gallery
+            </Button>
           </div>
         </div>
 

@@ -36,7 +36,7 @@ function MemberCard({ m }: { m: Member }) {
     <article className="relative flex h-full flex-col rounded-3xl bg-tile p-3 pb-5">
       {/* The box follows the photo's shape, and any trimming comes off the bottom, never the head. */}
       <div className="relative flex aspect-[15/16] max-h-[26rem] items-end justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-brand to-deep">
-        <Photo m={m} className={cn("h-[94%] w-full", m.photoUrl ? "object-cover object-top" : "object-contain object-bottom")} />
+        <Photo m={m} className={cn("h-[94%] w-full", m.photoUrl ? "object-cover object-[center_14%]" : "object-contain object-bottom")} />
       </div>
       <p className="mt-5 pl-2 text-sm font-semibold text-brand">{m.role}</p>
       <h3 className="mt-1 pl-2 text-lg font-semibold leading-snug">{m.name}</h3>

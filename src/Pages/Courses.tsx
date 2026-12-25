@@ -6,6 +6,7 @@ import Accordion from "../components/Accordion";
 import Reveal from "../components/Reveal";
 import { Button } from "../components/ui";
 import { ArrowNotch, Icon, ReviewStrip, SectionHead, useAcademyTheme, heroHeight } from "../components/academy";
+import { ArrowRight } from "lucide-react";
 import { studentBuildImages, workshopSessionImages } from "../assets/images";
 /* Cut from src/Reference/R-5.jpeg; its two cards are left blank for the text below. */
 import spiralIcon from "../assets/academy/icons/spiral.webp";
@@ -95,9 +96,11 @@ function Hero({ tags, picked, onPick }: { tags: string[]; picked: string | null;
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-wrap items-center gap-6">
+          <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
             <Button to="/academy/contact" className="px-7">Start Learning</Button>
-            <Link to="/courses#categories" className="py-2 font-semibold text-brand">View Courses</Link>
+            <Link to="/courses#categories" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-brand/20 bg-white/75 px-5 py-3 font-semibold text-brand transition-colors hover:border-brand hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+              View Courses <ArrowRight size={18} aria-hidden="true" />
+            </Link>
           </div>
         </div>
 

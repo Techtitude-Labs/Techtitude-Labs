@@ -54,11 +54,11 @@ function Hero() {
               <p className="font-display text-3xl font-bold leading-none text-deep">{projects.value}</p>
               <p className="mt-2 text-sm font-medium leading-snug">{projects.label}</p>
             </li>
-            <li className="relative col-span-2 rounded-2xl bg-tile p-4 pr-12 sm:col-span-1">
-              <ul aria-hidden="true" className={cn("grid h-full w-fit content-center gap-1.5", faces.length === 4 ? "grid-cols-4 sm:grid-cols-2" : "grid-cols-3")}>
+            <li className="relative col-span-2 min-h-32 rounded-2xl bg-tile p-4 pr-16 sm:col-span-1 sm:p-5 sm:pr-16">
+              <ul aria-hidden="true" className="grid h-full w-fit grid-cols-2 content-center gap-x-2 gap-y-1.5">
                 {faces.map((src) => (
-                  <li key={src} className="h-10 w-10 overflow-hidden rounded-full border-2 border-white bg-brand">
-                    <img src={src} alt="" className="h-full w-full origin-[50%_48%] scale-[1.8] object-cover object-top" />
+                  <li key={src} className="h-11 w-11 overflow-hidden rounded-full border-2 border-white bg-brand shadow-sm sm:h-12 sm:w-12">
+                    <img src={src} alt="" className="h-full w-full object-cover object-[center_18%]" />
                   </li>
                 ))}
               </ul>

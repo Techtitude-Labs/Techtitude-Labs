@@ -156,9 +156,9 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="wrap flex flex-col gap-2 py-6 text-sm sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} <span className="font-semibold text-azure">TechTitude Labs</span>. All rights reserved.</p>
+        <div className="wrap flex flex-col items-center gap-2 py-6 text-center text-sm lg:flex-row lg:justify-between lg:text-left">
           <p>Learn · Build · Innovate</p>
+          <p>© {new Date().getFullYear()} <span className="font-semibold text-azure">TechTitude Labs</span>. All rights reserved.</p>
         </div>
       </div>
     </footer>

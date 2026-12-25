@@ -2,8 +2,7 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Award, CalendarDays, Clock, MapPin, User, Users, Video } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { CalendarDays, Clock, MapPin, User, Users } from "lucide-react";
 import Reveal from "../components/Reveal";
 import { Button } from "../components/ui";
 import { ArrowNotch, Icon, ReviewStrip, useAcademyTheme, heroHeight } from "../components/academy";
@@ -18,6 +17,9 @@ import { useTestimonials, useWorkshops, type Workshop } from "../lib/api";
 import { signupLink, startsAt, statusOf, upcomingFirst } from "../lib/workshops";
 import { cn } from "../lib/utils";
 import { usePhotos } from "../data/photos";
+import liveLabIcon from "../assets/Icon/admin/camera.png";
+import certificateIcon from "../assets/Icon/admin/medal.png";
+import instructorsIcon from "../assets/Icon/admin/team.png";
 
 const reasons = [
   { title: "Hands-On Lab Practice", text: "Practicals covering number systems, logic gates, HTML and programming fundamentals.", to: "/courses#syllabus", icon: spiralIcon },
@@ -47,10 +49,10 @@ function Hero({ workshops, next }: { workshops: Workshop[]; next?: Workshop }) {
   const photo = usePhotos("workshopsImages");
   const instructors = new Set(workshops.map(instructorName).filter(Boolean)).size;
   const places = [...new Set(workshops.map((w) => w.location).filter(Boolean))];
-  const highlights: { title: string; text: string; icon: LucideIcon }[] = [
-    { title: "Live Lab Sessions", text: `${workshops.length} workshops`, icon: Video },
-    { title: "Certificate", text: "On completion", icon: Award },
-    { title: "Expert Instructors", text: `${instructors} instructor${instructors === 1 ? "" : "s"}`, icon: Users },
+  const highlights = [
+    { title: "Live Lab Sessions", text: `${workshops.length} workshops`, icon: liveLabIcon },
+    { title: "Certificate", text: "On completion", icon: certificateIcon },
+    { title: "Expert Instructors", text: `${instructors} instructor${instructors === 1 ? "" : "s"}`, icon: instructorsIcon },
   ];
   /* Text on the artwork's four blank cards. Sizes and positions are relative to the artwork's width. */
   const artCards = [
@@ -87,12 +89,14 @@ function Hero({ workshops, next }: { workshops: Workshop[]; next?: Workshop }) {
               {next ? `Next session: ${next.date}` : "New dates coming soon"}
             </p>
           </div>
-          <ul className="mt-8 grid max-w-md grid-cols-3 gap-3">
-            {highlights.map(({ title, text, icon: Glyph }) => (
-              <li key={title} className="rounded-3xl bg-tile p-3 sm:p-4">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-white text-brand"><Glyph size={18} /></span>
-                <p className="mt-3 text-sm font-bold leading-snug text-deep">{title}</p>
-                <p className="mt-1 text-xs text-soft">{text}</p>
+          <ul className="mt-8 grid grid-cols-1 gap-3 min-[420px]:grid-cols-3">
+            {highlights.map(({ title, text, icon }) => (
+              <li key={title} className="min-w-0 rounded-3xl bg-tile p-4 sm:p-5">
+                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-white p-2.5">
+                  <img src={icon} alt="" aria-hidden="true" className="h-full w-full object-contain" />
+                </span>
+                <p className="mt-4 text-sm font-bold leading-snug text-deep sm:text-base">{title}</p>
+                <p className="mt-1 text-xs leading-relaxed text-soft sm:text-sm">{text}</p>
               </li>
             ))}
           </ul>
